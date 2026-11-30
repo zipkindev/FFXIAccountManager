@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.78
+
+- Recover promptly from confirmed POL-0003 and FFXI-4001 without waiting for missing-traffic reports or the generic retry cooldown. Prefer the existing session where the recognized workflow supports it.
+- Inspect an already-foreground owned game window every five seconds without taking focus. Background windows still use the normal connection watchdog.
+- Improve small-text FFXI-4001 OCR with a padded dialog crop, retaining exact error-code matching and original client coordinates. Transient focus failures on known recoverable errors recheck after three seconds.
+- Preserve password rejection limits, account identity checks, maintenance holds, other-terminal protection and cancellation. Fresh traffic after a detected error cancels pending recovery input.
+
+Validation: 882 core checks, dashboard safety checks and native Windows OCR regressions passed. The retained real FFXI-4001 frame was recognized in 342 ms. This exact binary was installed with configuration, credential proofs and running game processes preserved; three connected sessions were verified with fresh server traffic. Immediate live POL-0003/FFXI-4001 recovery remains to be confirmed at a natural error; no healthy session was disconnected to reproduce it.
+
 ## 1.0.76
 
 - Confirm connectivity recovery with three short successful requests spaced two seconds apart (about six to nine seconds on the dashboard timer). Ordinary healthy checks continue immediately; repeated failed requests retain bounded backoff. No prolonged stability wait is added to a normal restart.
