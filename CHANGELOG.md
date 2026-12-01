@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.0.80 diagnostic preview
+
+This diagnostic preview displays the underlying Windows error when **Enable unattended access** fails after UAC approval, including failures where the diagnostic log could not be written. It helps identify setup failures; the cause on the affected laptop is still being investigated.
+
+- Show the actual setup error and HRESULT in a Windows dialog. Press **Ctrl+C** while the dialog is selected to copy its contents.
+- Retain complete exception details in the setup log when available.
+- Preserve existing installation checks, local credential protection and background update behavior.
+
+Download the standalone EXE to the laptop's local Downloads folder, close the previous manager, open this EXE and retry **Launcher paths → Enable unattended access**. If it fails, copy the new error dialog.
+
+Validation: native Windows checks verified that direct setup errors display their details and background update errors remain noninteractive. Dashboard and installer transaction regression checks passed. Synthetic native failure tests rejected setup before any installation or live settings changes. This preview has not been installed on the affected laptop.
+
 ## 1.0.79
 
 - Export **all account configurations and saved passwords in one password-encrypted backup file** from **Launcher paths**. The bundle also includes launcher settings and the saved Telegram bot token.
