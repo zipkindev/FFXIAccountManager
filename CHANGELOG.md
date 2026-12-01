@@ -1,5 +1,15 @@
 # Release notes
 
+## 1.0.81
+
+- Fix **Enable unattended access** failing after UAC approval with **0x80070002** on a first installation, leaving no desktop shortcut or scheduled task.
+- Treat an absent existing Task Scheduler entry as a new installation. Windows/.NET can report this as FileNotFoundException; the installer previously caught only COMException and aborted. Handle an already-absent task during rollback the same way; other scheduler errors still fail setup.
+- Include the setup error dialog introduced in the 1.0.80 diagnostic preview, plus encrypted account import/export from 1.0.79. Existing installation protections and local credential encryption remain unchanged.
+
+**For a laptop affected by this error:** download the 1.0.81 standalone EXE to local Downloads, close the old manager, open 1.0.81 and choose **Launcher paths → Enable unattended access**. After approval, successful setup creates the **FFXI Account Manager** desktop shortcut. Launch that shortcut for future in-app updates.
+
+Validation: reproduced the original 0x80070002 with a real Windows Task Scheduler lookup for a nonexistent task; verified the corrected production lookup and missing-task rollback against the same native API. Dashboard and installer transaction regression checks passed. These isolated checks did not register or change any task. Installation on the affected laptop still needs confirmation.
+
 ## 1.0.80 diagnostic preview
 
 This diagnostic preview displays the underlying Windows error when **Enable unattended access** fails after UAC approval, including failures where the diagnostic log could not be written. It helps identify setup failures; the cause on the affected laptop is still being investigated.
