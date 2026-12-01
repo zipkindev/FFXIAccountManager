@@ -24,6 +24,12 @@ Launch, monitor, and recover multiple Final Fantasy XI accounts from one Windows
 
 </details>
 
+## Import and export
+
+Open **Launcher paths** to export all account configurations, saved passwords and the saved Telegram token into one encrypted `.ffxibackup` file. Choose and confirm a password of at least 12 characters; keep it safe because it cannot be recovered.
+
+To restore, choose **Import encrypted backup**, enter its password, review the accounts and confirm replacement of the current settings and saved credentials. Close POL/FFXI sessions first. Review launcher paths when moving to another PC. Windows continues encrypting saved credentials for the current user.
+
 ## Accounts and session controls
 
 | Control | What it does |

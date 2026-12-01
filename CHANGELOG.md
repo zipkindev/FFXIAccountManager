@@ -1,5 +1,16 @@
 # Release notes
 
+## 1.0.79
+
+- Export **all account configurations and saved passwords in one password-encrypted backup file** from **Launcher paths**. The bundle also includes launcher settings and the saved Telegram bot token.
+- Import a backup with its password, review the accounts being restored, and confirm replacement of the current settings and saved credentials. Close POL/FFXI sessions before importing.
+- Require a confirmed export password of at least 12 characters. Authenticate the encrypted file before restoring; incorrect passwords or damaged files leave the current settings unchanged.
+- Protect failed or interrupted imports with rollback and startup recovery. Existing local Windows credential encryption and the built-in installer remain unchanged.
+
+Keep the backup password somewhere safe: it cannot be recovered. Review launcher paths after importing on another PC.
+
+Validation: 937 core checks, dashboard smoke checks, native Windows DPAPI bundle roundtrip and import/export dialog checks passed. The standalone EXE was installed successfully and its installed version and SHA-256 matched this release. Credential roundtrip checks used isolated test accounts.
+
 ## 1.0.78
 
 - Recover promptly from confirmed POL-0003 and FFXI-4001 without waiting for missing-traffic reports or the generic retry cooldown. Prefer the existing session where the recognized workflow supports it.
